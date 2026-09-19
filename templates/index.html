@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Student Assistant</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="app-shell">
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+
+        <div class="sidebar-top">
+
+
+            <div class="brand">
+
+
+                <div class="brand-mark">
+                    ✦
+                </div>
+
+
+                <div class="brand-copy">
+
+                    <strong>
+                        AI Student
+                    </strong>
+
+                    <span>
+                        ASSISTANT
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="sidebar-close"
+                id="closeSidebar"
+                type="button"
+            >
+                ×
+            </button>
+
+
+        </div>
+
+
+
+        <!-- NEW CHAT -->
+
+        <button
+            class="new-chat-btn"
+            id="newChatBtn"
+            type="button"
+        >
+
+            <span>
+                ＋
+            </span>
+
+            New chat
+
+        </button>
+
+
+
+        <!-- WORKSPACE -->
+
+        <div class="sidebar-label">
+            WORKSPACE
+        </div>
+
+
+
+        <button
+            class="sidebar-link"
+            id="documentsBtn"
+            type="button"
+        >
+
+            <div class="sidebar-link-icon">
+                ◫
+            </div>
+
+            <span>
+                Study documents
+            </span>
+
+            <span class="sidebar-link-arrow">
+                ›
+            </span>
+
+        </button>
+
+
+
+        <!-- RECENT CHATS -->
+
+        <div class="history-header">
+
+            <span>
+                RECENT CHATS
+            </span>
+
+            <span
+                class="chat-count"
+                id="chatCount"
+            >
+                0
+            </span>
+
+        </div>
+
+
+
+        <div
+            class="chat-history"
+            id="chatHistory"
+        >
+
+            <div class="history-empty">
+                No conversations yet.
+            </div>
+
+        </div>
+
+
+
+        <!-- USER -->
+
+        <div class="sidebar-footer">
+
+
+            <div class="user-card">
+
+
+                <div class="user-avatar">
+
+                    {{ (user_name or 'U')[0] | upper }}
+
+                </div>
+
+
+                <div class="user-details">
+
+                    <strong>
+                        {{ user_name or 'Student' }}
+                    </strong>
+
+                    <span>
+                        {{ user_email or 'Your learning workspace' }}
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('logout') }}"
+                    class="logout-btn"
+                    title="Logout"
+                >
+                    ↪
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+    ></div>
+
+
+
+    <!-- =========================
+         MAIN AREA
+    ========================== -->
+
+    <main class="main-area">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+
+            <div class="topbar-left">
+
+
+                <button
+                    class="mobile-menu"
+                    id="mobileMenu"
+                    type="button"
+                >
+                    ☰
+                </button>
+
+
+                <div class="mobile-logo">
+
+                    <span>
+                        ✦
+                    </span>
+
+                    AI Student
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="topbar-right">
+
+
+                <div class="online-status">
+
+                    <i></i>
+
+                    AI Online
+
+                </div>
+
+
+                <button
+                    class="theme-btn"
+                    id="themeBtn"
+                    type="button"
+                    title="Toggle theme"
+                >
+                    ☼
+                </button>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- =========================
+             CHAT AREA
+        ========================== -->
+
+        <section
+            class="messages"
+            id="messages"
+        >
+
+
+            <div
+                class="messages-inner"
+                id="messagesInner"
+            >
+
+
+                <!-- =========================
+                     WELCOME SCREEN
+                ========================== -->
+
+                <div
+                    class="welcome-state"
+                    id="emptyState"
+                >
+
+
+                    <div class="hero-symbol">
+
+                        <div class="symbol-glow"></div>
+
+                        <div class="symbol-main">
+                            ✦
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="eyebrow">
+                        YOUR PERSONAL AI STUDY PARTNER
+                    </div>
+
+
+
+                    <h1>
+
+                        Learn smarter.
+
+                        <span>
+                            Study better.
+                        </span>
+
+                    </h1>
+
+
+
+                    <p>
+
+                        Get help with concepts, coding, exams,
+                        notes, quizzes and interview preparation
+                        in one focused learning workspace.
+
+                    </p>
+
+
+
+                    <!-- SUGGESTIONS -->
+
+                    <div class="suggestions-grid">
+
+
+                        <!-- NOTES -->
+
+                        <button
+                            class="suggestion-card"
+                            type="button"
+                            data-prompt="Help me generate clear study notes for a topic."
+                        >
+
+                            <div class="suggestion-icon notes-icon">
+                                ✎
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Generate Notes
+                                </strong>
+
+                                <span>
+                                    Turn difficult topics into clear notes
+                                </span>
+
+                            </div>
+
+                            <b>
+                                →
+                            </b>
+
+                        </button>
+
+
+
+                        <!-- QUIZ -->
+
+                        <button
+                            class="suggestion-card"
+                            type="button"
+                            data-prompt="Create a practice quiz for me."
+                        >
+
+                            <div class="suggestion-icon quiz-icon">
+                                ◈
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Practice Quiz
+                                </strong>
+
+                                <span>
+                                    Test your understanding
+                                </span>
+
+                            </div>
+
+                            <b>
+                                →
+                            </b>
+
+                        </button>
+
+
+
+                        <!-- CODING -->
+
+                        <button
+                            class="suggestion-card"
+                            type="button"
+                            data-prompt="Help me solve this coding problem step by step."
+                        >
+
+                            <div class="suggestion-icon code-icon">
+                                &lt;/&gt;
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Coding Help
+                                </strong>
+
+                                <span>
+                                    Solve problems step by step
+                                </span>
+
+                            </div>
+
+                            <b>
+                                →
+                            </b>
+
+                        </button>
+
+
+
+                        <!-- INTERVIEW -->
+
+                        <button
+                            class="suggestion-card"
+                            type="button"
+                            data-prompt="Help me prepare for a technical interview."
+                        >
+
+                            <div class="suggestion-icon interview-icon">
+                                ◎
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Mock Interview
+                                </strong>
+
+                                <span>
+                                    Practice technical questions
+                                </span>
+
+                            </div>
+
+                            <b>
+                                →
+                            </b>
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <div class="welcome-powered">
+
+                        <span>
+                            ✦
+                        </span>
+
+                        Ready when you are
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             MESSAGE COMPOSER
+        ========================== -->
+
+        <div class="composer-wrapper">
+
+
+            <div class="composer">
+
+
+                <textarea
+                    id="messageInput"
+                    placeholder="Ask anything about your studies..."
+                    rows="1"
+                ></textarea>
+
+
+
+                <div class="composer-actions">
+
+
+                    <div class="attachment-actions">
+
+
+                        <!-- DOCUMENT BUTTON -->
+
+                        <button
+                            class="attachment-btn"
+                            id="openDocumentsBtn"
+                            type="button"
+                        >
+
+                            <span>
+                                ＋
+                            </span>
+
+                            Documents
+
+                        </button>
+
+
+
+                        <!-- IMAGE BUTTON -->
+
+                        <button
+                            class="attachment-btn"
+                            id="imageBtn"
+                            type="button"
+                        >
+
+                            <span>
+                                ◇
+                            </span>
+
+                            Image
+
+                        </button>
+<!-- MICROPHONE BUTTON -->
+<button
+    class="attachment-btn mic-btn"
+    id="micBtn"
+    type="button"
+    title="Speak"
+>
+    <span>🎤</span>
+    Voice
+</button>
+
+
+                        <input
+                            id="imageInput"
+                            type="file"
+                            accept="image/png,image/jpeg,image/jpg,image/webp"
+                            hidden
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- SEND -->
+
+                    <button
+                        class="send-btn"
+                        id="sendBtn"
+                        type="button"
+                    >
+
+                        Send
+
+                        <b>
+                            ↑
+                        </b>
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="composer-note">
+
+
+                <span>
+
+                    AI Student Assistant may make mistakes.
+                    Verify important information.
+
+                </span>
+
+
+                <span>
+
+                    Enter to send • Shift + Enter for new line
+
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =========================
+     PDF PANEL
+========================== -->
+
+<aside
+    class="pdf-panel"
+    id="pdfPanel"
+>
+
+
+    <div class="pdf-panel-top">
+
+
+        <div>
+
+            <h2>
+                Study documents
+            </h2>
+
+            <p>
+                Upload your notes and study material
+            </p>
+
+        </div>
+
+
+
+        <button
+            class="panel-close"
+            id="closePdfBtn"
+            type="button"
+        >
+            ×
+        </button>
+
+
+    </div>
+
+
+
+    <!-- PDF UPLOAD -->
+
+    <div class="upload-box">
+
+
+        <div class="upload-icon">
+            ↑
+        </div>
+
+
+        <h3>
+            Add a PDF
+        </h3>
+
+
+        <p>
+
+            Upload notes, textbooks, assignments
+            or reference material.
+
+        </p>
+
+
+        <label
+            for="pdfInput"
+            class="upload-pdf-btn"
+        >
+            Choose PDF
+        </label>
+
+
+        <input
+            id="pdfInput"
+            type="file"
+            accept=".pdf,application/pdf"
+            hidden
+        >
+
+
+    </div>
+
+
+
+    <div class="documents-heading">
+        Uploaded documents
+    </div>
+
+
+
+    <div
+        class="pdf-list"
+        id="pdfList"
+    >
+
+        <div class="empty-pdfs">
+            No PDFs uploaded yet.
+        </div>
+
+    </div>
+
+
+</aside>
+
+
+
+<!-- =========================
+     TOAST
+========================== -->
+
+<div
+    class="toast"
+    id="toast"
+>
+
+    <span
+        class="toast-icon"
+        id="toastIcon"
+    >
+        ✓
+    </span>
+
+
+    <span id="toastMessage">
+        Done
+    </span>
+
+
+</div>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script
+    src="{{ url_for('static', filename='js/script.js') }}"
+></script>
+
+
+</body>
+
+</html>

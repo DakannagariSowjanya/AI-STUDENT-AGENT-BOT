@@ -1,0 +1,11 @@
+venv/
+venv_old/
+__pycache__/
+*.pyc
+.env
+*.db
+student_agent/.adk/
+uploads/*
+!uploads/.gitkeep
+.vscode/
+.idea/
